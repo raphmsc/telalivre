@@ -1,0 +1,11 @@
+﻿var assert = require('assert');
+global.TL = {};
+require('../src/js/core/util.js');
+require('../src/js/services/subtitles.js');
+var c = TL.subs.parse('1\n00:00:01,000 --> 00:00:02,000\n<i>Oi</i> <img src=x onerror=alert(1)> & <script>x</script>\n\n2\n00:00:03,000 --> 00:00:04,000\n{\\an8}<b>Alto</b> <<svg/onload=alert(1)>>\n');
+assert.strictEqual(c.length, 2);
+assert.ok(c[0].text.indexOf('<i>Oi</i>') === 0, 'mantém itálico');
+assert.ok(!/<img|<script|<svg/i.test(c[0].text + c[1].text), 'nada de HTML ativo: ' + c[0].text + ' | ' + c[1].text);
+assert.ok(c[0].text.indexOf('&amp;') > 0, 'escapa &');
+assert.ok(c[1].text.indexOf('<b>Alto</b>') === 0, 'tira {\\an8} e mantém negrito');
+console.log('subs ok');

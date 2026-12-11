@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>TelaLivre</title>
+  <link rel="stylesheet" href="css/app.css">
+  <!-- Samsung: APIs da TV (AVPlay, protetor de tela). Ignorado fora do Tizen. -->
+  <script src="$WEBAPIS/webapis/webapis.js"></script>
+  <!-- LG: biblioteca webOS opcional (copie webOSTV.js para js/lib/ se quiser usá-la) -->
+</head>
+<body>
+  <object id="av-player" type="application/avplayer"></object>
+  <video id="html5-player" playsinline></video>
+  <div id="app">
+    <div id="boot" class="center-msg">Iniciando…</div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <script src="js/core/platform.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/keys.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/profile.js"></script>
+  <script src="js/sources/xtream.js"></script>
+  <script src="js/sources/m3u.js"></script>
+  <script src="js/sources/demo.js"></script>
+  <script src="js/services/metadata.js"></script>
+  <script src="js/services/xmltv.js"></script>
+  <script src="js/services/releases.js"></script>
+  <script src="js/services/opensubtitles.js"></script>
+  <script src="js/services/subtitles.js"></script>
+  <script src="js/player/player.js"></script>
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/login.js"></script>
+  <script src="js/ui/profiles.js"></script>
+  <script src="js/ui/start.js"></script>
+  <script src="js/ui/home.js"></script>
+  <script src="js/ui/details.js"></script>
+  <script src="js/ui/player-screen.js"></script>
+  <script src="js/ui/guide.js"></script>
+  <script src="js/ui/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

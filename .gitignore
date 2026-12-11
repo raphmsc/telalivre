@@ -1,0 +1,23 @@
+# builds
+dist/
+*.wgt
+*.ipk
+test/shots/
+
+# segredos: chaves de API e credenciais (use src/js/keys.example.js como modelo)
+src/js/keys.js
+.env
+*.p12
+*.pfx
+*.pem
+*.key
+*_webos
+
+# imagem de fundo pessoal (arte de terceiros, não pode ser redistribuída)
+src/img/inicio.jpg
+
+# configurações locais do editor (têm caminhos da sua máquina)
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

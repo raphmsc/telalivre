@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Samsung Tizen TV (5.0+). Troque o "package" (10 caracteres) se for publicar. -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://telalivre.app/tv" version="0.1.0" viewmodes="maximized">
+  <tizen:application id="TLivreTV01.TelaLivre" package="TLivreTV01" required_version="5.0"/>
+  <tizen:profile name="tv-samsung"/>
+  <name>TelaLivre</name>
+  <description>Player IPTV livre (GPL-3.0) para listas Xtream Codes e M3U.</description>
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+  <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+
+  <access origin="*" subdomains="true"/>
+  <tizen:allow-navigation>*</tizen:allow-navigation>
+  <!-- A CSP padrão do Tizen 9 bloqueia style="" (listas somem) e <object> (AVPlay toca só o áudio) -->
+  <tizen:content-security-policy>default-src *; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src *; img-src * data: blob:; media-src * blob:</tizen:content-security-policy>
+
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:privilege name="http://developer.samsung.com/privilege/avplay"/>
+  <tizen:privilege name="http://developer.samsung.com/privilege/productinfo"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                 encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
