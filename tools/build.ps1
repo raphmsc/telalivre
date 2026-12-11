@@ -88,7 +88,13 @@ function Build-WebOS {
     if ($node -and (Test-Path $js)) { & $node $js $out -o (Join-Path $root 'dist') }
     else { & $ares $out -o (Join-Path $root 'dist') }
     if ($LASTEXITCODE -ne 0) { Write-Host 'ERRO ao gerar o .ipk' -ForegroundColor Red }
-    else { Write-Host "OK  .ipk gerado em dist\" -ForegroundColor Green }
+    else {
+      if ($Public) {   # nome padronizado para as Releases
+        $v = (Get-Content 'platform\webos\appinfo.json' -Raw | ConvertFrom-Json).version
+        Get-ChildItem (Join-Path $root 'dist') -Filter '*.ipk' | Rename-Item -NewName "TelaLivre-lgos-$v.ipk" -Force
+      }
+      Write-Host "OK  .ipk gerado em dist\" -ForegroundColor Green
+    }
   } else {
     Write-Host '    CLI da LG não encontrado. Instale o Node.js (nodejs.org) e rode:  npm install -g @webos-tools/cli' -ForegroundColor Yellow
   }
