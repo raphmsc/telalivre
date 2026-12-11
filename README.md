@@ -59,6 +59,7 @@ O `tools/build.sh` é para Linux e Mac. No Windows, use o `tools\build.bat`: dá
 .\tools\build.bat webos             # só LG
 .\tools\build.bat tizen MeuPerfil   # só Samsung (MeuPerfil = perfil do Certificate Manager)
 .\tools\build.bat                   # as duas
+.\tools\build.ps1 all -Public        # pacotes para publicar: dist\TelaLivre-lgos-<versão>.ipk e dist\TelaLivre-tizen-<versão>.zip
 ```
 
 O script procura o Tizen Studio em `C:\tizen-studio` e o CLI da LG no `npm` global. No Windows, os comandos do Tizen são `tizen.bat` e `sdb.exe`, que ficam em `C:\tizen-studio\tools\ide\bin` e `C:\tizen-studio\tools`.
@@ -68,24 +69,28 @@ O script procura o Tizen Studio em `C:\tizen-studio` e o CLI da LG no `npm` glob
 1. **Na TV:** abra *Apps*, digite **12345** no controle, ligue o *Developer mode*, informe o IP do seu computador e reinicie a TV.
 2. **No PC:** instale o **Tizen Studio** e, pelo *Package Manager*, as extensões *Samsung TV*.
 3. **Certificado:** no *Certificate Manager*, crie um perfil do tipo **Samsung** (é preciso uma conta Samsung) e inclua o DUID da TV.
-4. **Gerar e instalar:**
+4. **Usando a Release:** baixe `TelaLivre-tizen-<versão>.zip` em [Releases](https://github.com/raphmsc/telalivre/releases), descompacte e assine com o seu certificado:
+   ```bash
+   tizen package -t wgt -s MeuPerfil -- pasta-descompactada -o .   # gera TelaLivre.wgt
+   sdb connect IP_DA_TV
+   tizen install -n TelaLivre.wgt -t <nome-da-tv-no-sdb-devices>
+   ```
+   **Ou, a partir do código:**
    ```bash
    tools/build.sh tizen MeuPerfil        # gera dist/TelaLivre.wgt
    sdb connect IP_DA_TV
    tizen install -n dist/TelaLivre.wgt -t <nome-da-tv-no-sdb-devices>
    ```
    Outra opção: importe `dist/tizen` no Tizen Studio e use *Run As → Tizen Web Application*.
-
 ## Instalar numa TV LG (webOS)
 
 1. **Na TV:** instale o app **Developer Mode** da LG Content Store, entre com uma conta de desenvolvedor LG, ligue *Dev Mode Status* e *Key Server*, e reinicie.
 2. **No PC:** `npm install -g @webos-tools/cli`
-3. **Gerar e instalar:**
+3. **Instalar:** baixe `TelaLivre-lgos-<versão>.ipk` em [Releases](https://github.com/raphmsc/telalivre/releases), ou gere a partir do código com `tools/build.sh webos` (sai em `dist/`):
    ```bash
    ares-setup-device                     # adiciona a TV (IP + passphrase mostrada no app)
    ares-novacom --device tv --getkey
-   tools/build.sh webos                  # gera dist/app.telalivre.tv_0.1.0_all.ipk
-   ares-install --device tv dist/*.ipk
+   ares-install --device tv TelaLivre-lgos-0.1.0.ipk
    ares-launch --device tv app.telalivre.tv
    ```
    A sessão do modo desenvolvedor da LG expira de tempos em tempos e precisa ser renovada no próprio app *Developer Mode*.
