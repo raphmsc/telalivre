@@ -1,5 +1,7 @@
 # TelaLivre
 
+**Português** · [English](README.en.md)
+
 Um player IPTV livre (GPL-3.0) para **Smart TVs Samsung (Tizen 5.0 ou mais novo)** e **LG (webOS)**.
 É um app web empacotado: o mesmo código roda nas duas marcas, e só a camada do player muda (AVPlay na Samsung, `<video>` HTML5 na LG).
 
@@ -82,6 +84,7 @@ O script procura o Tizen Studio em `C:\tizen-studio` e o CLI da LG no `npm` glob
    tizen install -n dist/TelaLivre.wgt -t <nome-da-tv-no-sdb-devices>
    ```
    Outra opção: importe `dist/tizen` no Tizen Studio e use *Run As → Tizen Web Application*.
+
 ## Instalar numa TV LG (webOS)
 
 1. **Na TV:** instale o app **Developer Mode** da LG Content Store, entre com uma conta de desenvolvedor LG, ligue *Dev Mode Status* e *Key Server*, e reinicie.
@@ -103,21 +106,21 @@ O script procura o Tizen Studio em `C:\tizen-studio` e o CLI da LG no `npm` glob
 
 As chaves ficam só na TV. Como o app não tem servidor próprio, cada pessoa usa a sua cota.
 
-Para embutir as chaves no pacote, em vez de digitá-las em cada TV, copie src/js/keys.example.js para src/js/keys.js e preencha.
-O keys.js está no .gitignore. **Não publique esse arquivo nem distribua o .wgt/.ipk gerado com ele**, porque as chaves ficam legíveis dentro do pacote.
+Para embutir as chaves no pacote, em vez de digitá-las em cada TV, copie `src/js/keys.example.js` para `src/js/keys.js` e preencha.
+O `keys.js` está no `.gitignore`. **Não publique esse arquivo nem distribua o `.wgt`/`.ipk` gerado com ele**, porque as chaves ficam legíveis dentro do pacote.
 
-Imagem de fundo do Início (opcional): coloque uma imagem sua de 1920×1080 em src/img/inicio.jpg. Ela também fica fora do repositório. Use só imagens que você tem direito de usar.
+Imagem de fundo do Início (opcional): coloque uma imagem sua de 1920×1080 em `src/img/inicio.jpg`. Ela também fica fora do repositório. Use só imagens que você tem direito de usar.
 
 ## Próximos passos
 
 - [x] Testado em TVs reais: Samsung Tizen 5.0 e Tizen 9, LG webOS 4.5
-- [x] EPG via XMLTV (url-tvg da lista M3U e URLs extras em Configurações ou em src/js/keys.js), como reserva quando o provedor não tem programação
+- [x] EPG via XMLTV (url-tvg da lista M3U e URLs extras em Configurações ou em `src/js/keys.js`), como reserva quando o provedor não tem programação
 - [x] Grade de programação (vários canais × horários), com lembretes
-- [x] Catch-up (/timeshift/ do Xtream). Falta confirmar num provedor que entregue o arquivo: o testado responde 404
+- [x] Catch-up (`/timeshift/` do Xtream). Falta confirmar num provedor que entregue o arquivo: o testado responde 404
 - [x] Perfis com idade, perfil infantil e PIN dos pais
 - [x] Pular abertura e próximo episódio com contagem regressiva
 - [ ] Várias listas
-- [ ] Traduções (en, es)
+- [ ] Traduções do app (en, es)
 - [ ] Ícones e identidade visual definitivos
 
 ## Aviso legal
