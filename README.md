@@ -53,6 +53,19 @@ Escolha **Demonstração** na tela inicial.
 
 No navegador do PC, muitos provedores Xtream bloqueiam o acesso por **CORS**. Isso normalmente não acontece no app instalado na TV, mas ainda precisa ser confirmado em aparelhos reais. Além disso, o Chrome de PC não toca HLS sozinho; se quiser, coloque o `hls.js` em `src/js/lib/` e adicione a tag `<script>` dele no `index.html` (o player já o detecta).
 
+## Build no Linux e no macOS
+
+Pré-requisitos: `bash`; para a LG, Node.js e `npm install -g @webos-tools/cli`; para a Samsung, o Tizen Studio (o script o procura no PATH e em `~/tizen-studio`).
+
+```bash
+tools/build.sh webos                 # só LG
+tools/build.sh tizen MeuPerfil       # só Samsung (MeuPerfil = perfil do Certificate Manager)
+tools/build.sh                       # as duas
+tools/build.sh all --public          # pacotes para publicar: dist/TelaLivre-lgos-<versão>.ipk e dist/TelaLivre-tizen-<versão>.zip
+```
+
+O `--public` gera o `.zip` da Samsung com `zip`, `python3` ou o `tar` do macOS (o primeiro que existir). No Linux, se faltar, instale com `sudo apt install zip`.
+
 ## Build no Windows
 
 O `tools/build.sh` é para Linux e Mac. No Windows, use o `tools\build.bat`: dá para clicar duas vezes nele, ou rodá-lo no PowerShell dentro da pasta do projeto:

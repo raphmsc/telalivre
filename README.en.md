@@ -55,6 +55,19 @@ Choose **Demonstração** (demo) on the first screen.
 
 In a desktop browser, many Xtream providers block access through **CORS**. This usually does not happen in the app installed on the TV. Also, desktop Chrome does not play HLS by itself; if you want, put `hls.js` in `src/js/lib/` and add its `<script>` tag to `index.html` (the player detects it).
 
+## Build on Linux and macOS
+
+Requirements: `bash`; for LG, Node.js and `npm install -g @webos-tools/cli`; for Samsung, Tizen Studio (the script looks for it in the PATH and in `~/tizen-studio`).
+
+```bash
+tools/build.sh webos                 # LG only
+tools/build.sh tizen MyProfile       # Samsung only (MyProfile = Certificate Manager profile)
+tools/build.sh                       # both
+tools/build.sh all --public          # packages for publishing: dist/TelaLivre-lgos-<version>.ipk and dist/TelaLivre-tizen-<version>.zip
+```
+
+`--public` creates the Samsung `.zip` with `zip`, `python3` or the macOS `tar` (whichever exists first). On Linux, if none is available, install it with `sudo apt install zip`.
+
 ## Build on Windows
 
 `tools/build.sh` is for Linux and Mac. On Windows, use `tools\build.bat`: double-click it, or run it in PowerShell from the project folder:
