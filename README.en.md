@@ -108,7 +108,7 @@ The script looks for Tizen Studio in `C:\tizen-studio` and for the LG CLI in the
    ```bash
    ares-setup-device                     # adds the TV (IP + passphrase shown in the app)
    ares-novacom --device tv --getkey
-   ares-install --device tv TelaLivre-lgos-0.1.0.ipk
+   ares-install --device tv TelaLivre-lgos-0.1.1.ipk
    ares-launch --device tv app.telalivre.tv
    ```
    LG's developer mode session expires from time to time and must be extended in the *Developer Mode* app itself.

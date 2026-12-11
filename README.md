@@ -106,7 +106,7 @@ O script procura o Tizen Studio em `C:\tizen-studio` e o CLI da LG no `npm` glob
    ```bash
    ares-setup-device                     # adiciona a TV (IP + passphrase mostrada no app)
    ares-novacom --device tv --getkey
-   ares-install --device tv TelaLivre-lgos-0.1.0.ipk
+   ares-install --device tv TelaLivre-lgos-0.1.1.ipk
    ares-launch --device tv app.telalivre.tv
    ```
    A sessão do modo desenvolvedor da LG expira de tempos em tempos e precisa ser renovada no próprio app *Developer Mode*.

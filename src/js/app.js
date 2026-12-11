@@ -1,5 +1,5 @@
 /* Inicialização do TelaLivre */
-TL.VERSION = '0.1.0';
+TL.VERSION = '0.1.1';
 
 TL.app = (function () {
   var app = { source: null, player: null };
